@@ -32,7 +32,7 @@ All provisioned resources in resource group `lab-331-2297488-ab867045`:
 * **SSH Key Resource:** `MyVM_key`
 * **Managed OS Disk:** `MyVM_OsDisk_1_8fdbcc533ed54f8885b3804ba9b394cc`
 
-![Resource Group Resources](resource-group-resources.png)
+![Resource Group Resources](resources.png)
 
 ---
 
@@ -50,4 +50,4 @@ All provisioned resources in resource group `lab-331-2297488-ab867045`:
 ---
 
 ## 4. Deployment Artifacts
-* The exported Azure Resource Manager (ARM) template defining the VM, VNet, Subnet, NSG, and NIC is stored in `template_2.json`.
+* The exported Azure Resource Manager (ARM) template defining the VM, VNet, Subnet, NSG, and NIC is stored in `template.json`.
