@@ -1,53 +1,41 @@
-# Azure Linux Virtual Machine Deployment & SSH Authentication
+# Deploying an Azure Linux Virtual Machine with SSH Key Authentication
 
-This project documents the deployment of an Ubuntu 24.04 LTS Virtual Machine in Microsoft Azure and establishing a secure remote SSH session using PuTTY with an SSH private key.
+## Objective
 
----
+Deploy an Ubuntu 24.04 LTS virtual machine in Azure with SSH public key authentication and connect to it with PuTTY using the private key.
 
-## Overview
-* **Virtual Machine Name:** MyVM
-* **Operating System:** Ubuntu Server 24.04 LTS
-* **Size:** Standard_B2s (2 vCPUs, 4 GiB memory)
-* **Authentication Method:** SSH Public Key
-* **Username:** linuxuser
-* **Public IP:** 104.45.203.84
-* **Security Rule:** Inbound SSH (Port 22) allowed via Network Security Group
+## Resources Created
 
----
+- Virtual machine `MyVM`, Standard B2s, Ubuntu Server 24.04 LTS, in East US
+- Public IP address `MyVM-ip` at `104.45.203.84`
+- Virtual network `MyVM-vnet` with the `default` subnet
+- Network security group `MyVM-nsg` with inbound SSH on port 22 allowed
+- Network interface `myvm689`
+- SSH key resource `MyVM_key`
+- Managed OS disk for `MyVM`
 
-## 1. Virtual Machine Provisioning
-The virtual machine was deployed in the `East US` region within a dedicated virtual network (`MyVM-vnet`) and network interface (`myvm689`). The SSH key pair was automatically generated during provisioning, and password authentication was disabled for security.
+## Implementation
 
-![Azure Linux VM Overview](linux-vm.png)
+### 1. Deploy the virtual machine
 
----
+Deployed `MyVM` in East US with an automatically generated SSH key pair and password authentication disabled.
 
-## 2. Verified Deployed Resources
-All provisioned resources in resource group `lab-331-2297488-ab867045`:
-* **Virtual Machine:** `MyVM`
-* **Public IP Address:** `MyVM-ip`
-* **Network Security Group:** `MyVM-nsg`
-* **Virtual Network:** `MyVM-vnet`
-* **Network Interface:** `myvm689`
-* **SSH Key Resource:** `MyVM_key`
-* **Managed OS Disk:** `MyVM_OsDisk_1_8fdbcc533ed54f8885b3804ba9b394cc`
+![Linux virtual machine](images/01-linux-virtual-machine.png)
 
-![Resource Group Resources](resources.png)
+### 2. Review the deployed resources
 
----
+Reviewed the resource group to confirm the virtual machine, public IP address, network security group, virtual network, network interface, SSH key, and OS disk.
 
-## 3. Connecting via PuTTY Using SSH Private Key
-1. Converted the Azure-generated private key (`.pem`) into PuTTY format (`.ppk`) using PuTTYgen (if needed).
-2. Opened PuTTY and configured the connection:
-   * **Host Name (or IP address):** `linuxuser@104.45.203.84`
-   * **Port:** `22`
-   * **Connection type:** `SSH`
-3. Navigated to **Connection > SSH > Auth > Credentials** and loaded the private key file (`.ppk`).
-4. Connected to the session, accepted the host key signature, and gained shell access as `linuxuser@MyVM`.
+![Resource group resources](images/02-resource-group-resources.png)
 
-![PuTTY SSH Terminal Session](putty-connection-use-privatekeyssh.png)
+## Validation
 
----
+Configured PuTTY for SSH to the public IP address on port 22 and loaded the private key under Connection, SSH, Auth, Credentials. The session opened an authenticated shell prompt on `MyVM`, confirming SSH key authentication and network access to the virtual machine.
 
-## 4. Deployment Artifacts
-* The exported Azure Resource Manager (ARM) template defining the VM, VNet, Subnet, NSG, and NIC is stored in `template.json`.
+![Connect via PuTTY SSH](images/03-connect-via-putty-ssh.png)
+
+## Key Learnings
+
+- Deploying an Ubuntu virtual machine with SSH key authentication
+- Network security group rules for inbound SSH
+- Connecting with PuTTY and a private key file
